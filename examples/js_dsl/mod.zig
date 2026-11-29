@@ -132,7 +132,7 @@ pub fn bigIntSign(n: BigInt) !Number {
 pub fn bigIntToI128String(n: BigInt) !String {
     const v = try n.toI128();
     var buf: [48]u8 = undefined;
-    const s = std.fmt.bufPrint(&buf, "{d}", .{v}) catch return error.FormatError;
+    const s = std.mem.print(&buf, "{d}", .{v}) catch return error.FormatError;
     return String.from(s);
 }
 
@@ -157,7 +157,7 @@ pub fn formatConfig(config: Object(Config)) !String {
     const verbose = c.verbose.assertBool();
 
     var result: [256]u8 = undefined;
-    const written = std.fmt.bufPrint(&result, "{s}:{d} (verbose: {s})", .{
+    const written = std.mem.print(&result, "{s}:{d} (verbose: {s})", .{
         host,
         port,
         if (verbose) "true" else "false",
@@ -410,7 +410,7 @@ pub fn makeObject(key: String, value: Number) !Value {
 pub fn nodeVersion() !String {
     const semantic_version = (try js.env().getNodeVersion()).toSemanticVersion();
     var buffer: [64]u8 = undefined;
-    const version = std.fmt.bufPrint(
+    const version = std.mem.print(
         &buffer,
         "{d}.{d}.{d}",
         .{ semantic_version.major, semantic_version.minor, semantic_version.patch },

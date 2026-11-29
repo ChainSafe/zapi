@@ -57,7 +57,7 @@ pub const NapiError = error{
 };
 
 pub fn check(code: c_uint) NapiError!void {
-    switch (@as(Status, @fromBackingInt(@intCast(code)))) {
+    switch (@as(Status, @fromBackingInt(code))) {
         .ok => return,
         .invalid_arg => return error.InvalidArg,
         .object_expected => return error.ObjectExpected,
