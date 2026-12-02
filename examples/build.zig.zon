@@ -21,8 +21,8 @@
             .hash = "zapi-3.1.0-rIqzUfHFBADg6qo5AXJzbfHgs6LqpwgVKYal4qCG4XSW",
         },
         .zbuild = .{
-            .url = "git+https://github.com/chainsafe/zbuild.git#7424bc88c2978e63c58b0df1609822733700a273",
-            .hash = "zbuild-0.4.0-XJFavytyAgCo58r7XVxgmZoit9-SueJCkPONT7kgbuL4",
+            .url = "git+https://github.com/chainsafe/zbuild.git#fabed52d6a953bd5cdcf5c3d8d9ccf0b1d4512df",
+            .hash = "zbuild-0.4.0-XJFavytyAgDwPhr5wuSHnB8oMv8j5yIHbcBeijtcBqyI",
         },
     },
     .modules = .{
