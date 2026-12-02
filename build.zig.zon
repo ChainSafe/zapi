@@ -6,8 +6,8 @@
     .paths = .{ "build.zig", "build.zig.zon", "src", "include" },
     .dependencies = .{
         .translate_c = .{
-            .url = "git+https://codeberg.org/ziglang/translate-c#cfac21f3199b2b02ce3fd7db652aa456421fe4ab",
-            .hash = "translate_c-2.0.2-Q_BUWvBNBwDnyehSiuAJmdFcMYHYGA-Jc3KiYdrV2Dqx",
+            .url = "git+https://codeberg.org/ziglang/translate-c?ref=2.0.2#c11030012dc325d446474d17b78c242fd1d622ec",
+            .hash = "translate_c-2.0.2-Q_BUWvBNBwBgPKQJPblip6M7AHNK_IPNPmyv4rSIQMQc",
         },
         .zbuild = .{
             .url = "git+https://github.com/chainsafe/zbuild.git#fabed52d6a953bd5cdcf5c3d8d9ccf0b1d4512df",
