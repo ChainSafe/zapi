@@ -13,6 +13,8 @@ zapi provides two main components:
 npm install -D @chainsafe/zapi
 ```
 
+Requires Zig 0.17.1 or later.
+
 ## Zig addon project setup
 
 [`examples/`](examples/) is a complete Zig consumer project with its own
@@ -89,7 +91,7 @@ zig build --fork=..
 
 For another consumer project, use `zig build` normally. During local zapi
 development, keep the URL/hash dependency and override it with
-`zig build --fork=/path/to/zapi`; Zig 0.16 `.path` dependencies do not expose
+`zig build --fork=/path/to/zapi`; Zig `.path` dependencies do not expose
 the dependency's `build.zig` as an import.
 
 ---
