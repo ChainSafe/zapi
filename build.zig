@@ -9,6 +9,7 @@ pub fn build(b: *std.Build) !void {
     const headers: Translator = .init(b.dependency("translate_c", .{}), .{
         .c_source_file = b.path("include/node_api.h"),
         .link_libc = false,
+        .default_init = true,
         .target = result.module("zapi").?.resolved_target.?,
         .optimize = result.module("zapi").?.optimize.?,
     });
