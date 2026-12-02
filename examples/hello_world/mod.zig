@@ -188,10 +188,9 @@ fn copy_buffer(env: zapi.Env, _: zapi.CallbackInfo(0)) !zapi.Value {
 const external_buffer_source = [_]u8{ 1, 2, 3 };
 
 var slice_data = [_]u8{ 1, 2, 3 };
-var external_buffer_allocator: std.heap.DebugAllocator(.{
-    .enable_memory_limit = true,
-    .thread_safe = false,
-}) = .init;
+var external_buffer_backing: std.heap.SafeAllocator = .init(std.heap.page_allocator, .{});
+// Used only for its byte counters, so JS can assert that finalization releases the buffer.
+var external_buffer_allocator: std.testing.FailingAllocator = .init(external_buffer_backing.allocator(), .{});
 
 fn copy_slice() []u8 {
     return &slice_data;
@@ -204,7 +203,7 @@ fn external_buffer() !zapi.OwnedBuffer {
 }
 
 fn external_buffer_allocated_bytes() usize {
-    return external_buffer_allocator.total_requested_bytes;
+    return external_buffer_allocator.allocated_bytes - external_buffer_allocator.freed_bytes;
 }
 
 const S = struct {
