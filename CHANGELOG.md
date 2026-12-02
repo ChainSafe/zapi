@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.0.0](https://github.com/ChainSafe/zapi/compare/zapi-v4.5.0...zapi-v5.0.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* zapi now requires Zig 0.17.1.
+
+### Miscellaneous Chores
+
+* require Zig 0.17.1 ([#98](https://github.com/ChainSafe/zapi/issues/98)) ([b39ee42](https://github.com/ChainSafe/zapi/commit/b39ee428c849c495ebcf678fb855e4b0c322e425))
+* support Zig 0.17.1 ([#96](https://github.com/ChainSafe/zapi/issues/96)) ([6456819](https://github.com/ChainSafe/zapi/commit/6456819e86a5d64e484ca817ee62055b45cbb64d))
+
 ## [4.5.0](https://github.com/ChainSafe/zapi/compare/zapi-v4.4.0...zapi-v4.5.0) (2026-11-16)
 
 
