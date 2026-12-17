@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.1](https://github.com/ChainSafe/zapi/compare/zapi-v5.0.0...zapi-v5.0.1) (2026-12-17)
+
+
+### Performance Improvements
+
+* share the Zig global cache across build-artifacts targets ([#99](https://github.com/ChainSafe/zapi/issues/99)) ([f5fd755](https://github.com/ChainSafe/zapi/commit/f5fd7551874cf6b197d71a01a56ebaf57c3b4696))
+
 ## [5.0.0](https://github.com/ChainSafe/zapi/compare/zapi-v4.5.0...zapi-v5.0.0) (2026-12-02)
 
 
