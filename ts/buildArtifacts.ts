@@ -82,7 +82,6 @@ export async function buildArtifactsCli(): Promise<void> {
     const targetBuildDir = join(buildRoot, target);
     const prefix = join(targetBuildDir, "prefix");
     const cacheDir = join(targetBuildDir, "cache");
-    const globalCacheDir = join(targetBuildDir, "global-cache");
 
     // Variants of a target build one after another so they share that target's cache
     for (const [variantIndex, variant] of variants.entries()) {
@@ -91,7 +90,6 @@ export async function buildArtifactsCli(): Promise<void> {
 
       await build({
         cacheDir,
-        globalCacheDir,
         optimize,
         prefix,
         quiet: true,
