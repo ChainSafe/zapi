@@ -13,7 +13,6 @@ export type BuildOptions = {
   step: string;
   prefix?: string;
   cacheDir?: string;
-  globalCacheDir?: string;
   /** Extra arguments appended to `zig build` */
   zigArgs?: string[];
   /** Skip logging (useful when called from buildArtifacts which has its own logging) */
@@ -55,7 +54,6 @@ export async function build(opts: BuildOptions): Promise<void> {
   const exitCode = await new Promise<number | null>((resolve, reject) => {
     const child = spawn("zig", args, {
       cwd: opts.zigCwd,
-      ...(opts.globalCacheDir && {env: {...process.env, ZIG_GLOBAL_CACHE_DIR: opts.globalCacheDir}}),
       stdio: "inherit",
     });
 
