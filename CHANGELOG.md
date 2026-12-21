@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.0](https://github.com/ChainSafe/zapi/compare/zapi-v5.0.1...zapi-v5.1.0) (2026-12-21)
+
+
+### Features
+
+* support a shared license file for native npm packages ([#101](https://github.com/ChainSafe/zapi/issues/101)) ([9119825](https://github.com/ChainSafe/zapi/commit/9119825c3623f67d4a5e966fd0ed76d853febd52))
+
 ## [5.0.1](https://github.com/ChainSafe/zapi/compare/zapi-v5.0.0...zapi-v5.0.1) (2026-12-17)
 
 
