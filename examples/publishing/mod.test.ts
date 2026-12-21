@@ -43,6 +43,26 @@ describe("package preparation", () => {
     }
   });
 
+  it("stages the selected workspace license in each platform package", () => {
+    const license = "Workspace license\r\n";
+    writeFileSync(join(directory, "LICENSE.txt"), license);
+    writeFileSync(join(directory, "package.json"), JSON.stringify({...manifest, license: "MIT"}));
+    const result = run("--platforms-only", "--license-file", "LICENSE.txt", "--npm-dir", "dist");
+    expect(result.status, result.stderr).toBe(0);
+    for (const target of targets) {
+      const pkgDir = join(directory, "dist", target);
+      expect(readFileSync(join(pkgDir, "LICENSE"), "utf8"), target).toBe(license);
+      expect(JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8")).license, target).toBe("MIT");
+    }
+  });
+
+  it("fails when the selected license is missing", () => {
+    const result = run("--license-file", "missing.txt");
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain("missing.txt");
+    expect(readFileSync(join(directory, "package.json"), "utf8")).toBe(JSON.stringify(manifest));
+  });
+
   it("prepares only the main manifest without requiring or touching artifacts", () => {
     rmSync(join(directory, "artifacts"), {recursive: true});
     const result = run("--main-only");

@@ -34,6 +34,7 @@ Commands:
 
   prepublish        Prepare npm packages for publishing
       --artifacts-dir  Directory containing built artifacts (default: artifacts)
+      --license-file   File to copy as LICENSE into each platform package
       --npm-dir        Directory for npm packages (default: npm)
       --concurrency    Parallel filesystem prep jobs (default: min(cpu, 4))
       --platforms-only Prepare target packages without changing the main manifest
