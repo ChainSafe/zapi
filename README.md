@@ -873,11 +873,18 @@ zapi prepublish [options]
 | Option | Description | Default |
 |--------|-------------|---------|
 | `--artifacts-dir` | Directory containing built artifacts | `artifacts` |
+| `--license-file` | File to copy as `LICENSE` into each platform package | Unset |
 | `--npm-dir` | Directory for npm packages | `npm` |
 | `--platforms-only` | Prepare target packages without changing the main manifest | `false` |
 | `--main-only` | Update only the main manifest’s `optionalDependencies` | `false` |
 
 `--platforms-only` and `--main-only` are mutually exclusive. Without either option, both package types are prepared. Preparation is local and makes no registry requests. Artifacts remain available for retries; a missing artifact fails preparation. Generated platform manifests inherit the wrapper's `publishConfig`.
+
+For a workspace with a shared license one directory above the addon, run
+`zapi prepublish --platforms-only --license-file ../LICENSE`. The path is relative to the
+working directory. A missing file fails platform preparation. The license text is copied
+unchanged, and the manifest's `license` field still comes from the wrapper.
+`--main-only` skips platform files.
 
 **Example output:**
 ```

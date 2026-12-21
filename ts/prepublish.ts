@@ -22,6 +22,9 @@ export async function createNpmDirs(config: Config, opts: CreateNpmDirsOpts): Pr
 export async function copyArtifacts(config: Config, opts: PrepublishOpts): Promise<void> {
   logInfo("Copying artifacts to npm packages...");
   await runWithConcurrency(config.targets, opts.concurrency, async (target) => {
+    if (opts["license-file"] !== undefined) {
+      await fs.copyFile(opts["license-file"], join(opts["npm-dir"], target, "LICENSE"));
+    }
     for (const fileName of getBinaryFileNames(config)) {
       const destPath = join(opts["npm-dir"], target, fileName);
 
@@ -78,6 +81,7 @@ export function updateOptionalDependencies(pkgJson: PkgJson, config: Config): Pk
 
 type PrepublishOpts = {
   "artifacts-dir": string;
+  "license-file"?: string;
   "npm-dir": string;
   concurrency: number;
 };
@@ -89,6 +93,9 @@ const prepublishOptions = {
   },
   concurrency: {
     default: defaultConcurrency,
+    type: "string",
+  },
+  "license-file": {
     type: "string",
   },
   "main-only": {
@@ -127,6 +134,7 @@ export async function prepublishCli(): Promise<void> {
   const opts: PrepublishOpts = {
     "artifacts-dir": values["artifacts-dir"],
     concurrency,
+    "license-file": values["license-file"],
     "npm-dir": values["npm-dir"],
   };
 
