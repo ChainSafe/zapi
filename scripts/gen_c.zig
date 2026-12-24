@@ -43,7 +43,10 @@ const header =
 
 const NullableParams = struct { []const u8, []const []const u8 };
 
-/// Pointer parameters that Node.js accepts as NULL. The C headers do not say this.
+/// Pointer parameters that may be NULL. The headers only give the type, so check each entry against the function's
+/// implementation in Node.js:
+/// - https://github.com/nodejs/node/blob/v24.0.0/src/js_native_api_v8.cc
+/// - https://github.com/nodejs/node/blob/v24.0.0/src/node_api.cc
 const nullable_params = [_]NullableParams{
     .{ "napi_add_async_cleanup_hook", &.{"remove_handle"} },
     .{ "napi_add_finalizer", &.{"result"} },
