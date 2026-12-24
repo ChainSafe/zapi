@@ -1,5 +1,5 @@
 const std = @import("std");
-const c = @import("c.zig").c;
+const c = @import("c.zig");
 const Env = @import("Env.zig");
 
 pub fn FinalizeCallback(comptime Data: type) type {

@@ -2,7 +2,7 @@
 //! Like other Zig owning values, an OwnedBuffer must not be copied while it owns data.
 
 const std = @import("std");
-const c = @import("c.zig").c;
+const c = @import("c.zig");
 const Env = @import("Env.zig");
 const Value = @import("Value.zig");
 

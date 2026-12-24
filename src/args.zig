@@ -1,5 +1,5 @@
 const std = @import("std");
-const c = @import("c.zig").c;
+const c = @import("c.zig");
 const Value = @import("Value.zig");
 
 pub fn tupleToRaw(args: anytype) [@typeInfo(@TypeOf(args)).@"struct".field_names.len]c.napi_value {

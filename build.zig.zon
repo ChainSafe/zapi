@@ -3,7 +3,7 @@
     .version = "5.1.0", // x-release-please-version
     .fingerprint = 0x77829ef951b38aac,
     .minimum_zig_version = "0.17.1",
-    .paths = .{ "LICENSE", "build.zig", "build.zig.zon", "src", "include" },
+    .paths = .{ "LICENSE", "build.zig", "build.zig.zon", "src" },
     .dependencies = .{
         .zbuild = .{
             .url = "git+https://github.com/chainsafe/zbuild.git#fabed52d6a953bd5cdcf5c3d8d9ccf0b1d4512df",
@@ -17,11 +17,9 @@
         // links libc and is the canonical entry point for consumers.
         .napi = .{
             .root_source_file = "src/root.zig",
-            .include_paths = .{"include"},
         },
         .zapi = .{
             .root_source_file = "src/root.zig",
-            .include_paths = .{"include"},
             .link_libc = true,
         },
     },

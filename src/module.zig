@@ -1,4 +1,4 @@
-const c = @import("c.zig").c;
+const c = @import("c.zig");
 const Env = @import("Env.zig");
 const Value = @import("Value.zig");
 

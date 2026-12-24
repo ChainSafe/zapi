@@ -1,4 +1,4 @@
-const c = @import("c.zig").c;
+const c = @import("c.zig");
 
 /// https://nodejs.org/api/n-api.html#napi_status
 pub const Status = enum(c.napi_status) {

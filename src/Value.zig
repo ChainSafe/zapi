@@ -1,5 +1,5 @@
 const std = @import("std");
-const c = @import("c.zig").c;
+const c = @import("c.zig");
 const status = @import("status.zig");
 const NapiError = @import("status.zig").NapiError;
 const TypedarrayType = @import("value_types.zig").TypedarrayType;

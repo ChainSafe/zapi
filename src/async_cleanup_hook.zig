@@ -1,5 +1,5 @@
 const std = @import("std");
-const c = @import("c.zig").c;
+const c = @import("c.zig");
 
 pub fn AsyncCleanupHookCallback(comptime Data: type) type {
     return *const fn (c.napi_async_cleanup_hook_handle, *Data) void;

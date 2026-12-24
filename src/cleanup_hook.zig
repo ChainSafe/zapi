@@ -1,5 +1,5 @@
 const std = @import("std");
-const c = @import("c.zig").c;
+const c = @import("c.zig");
 
 pub fn CleanupHookCallback(comptime Data: type) type {
     return *const fn (*Data) void;

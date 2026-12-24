@@ -1,4 +1,4 @@
-const c = @import("c.zig").c;
+const c = @import("c.zig");
 
 /// https://nodejs.org/api/n-api.html#napi_key_collection_mode
 pub const KeyCollectionMode = enum(c.napi_key_collection_mode) {
