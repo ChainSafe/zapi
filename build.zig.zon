@@ -5,6 +5,10 @@
     .minimum_zig_version = "0.17.1",
     .paths = .{ "LICENSE", "build.zig", "build.zig.zon", "src", "include" },
     .dependencies = .{
+        .translate_c = .{
+            .url = "git+https://github.com/ChainSafe/translate-c?ref=zig-0.17.x#edf7d3237768d99b76ccf72023c055b2b2fc30bb",
+            .hash = "translate_c-2.0.2-Q_BUWvBNBwCsOg00qDs1NSfPKm19f3SlKWn3VQ4iMyig",
+        },
         .zbuild = .{
             .url = "git+https://github.com/chainsafe/zbuild.git#fabed52d6a953bd5cdcf5c3d8d9ccf0b1d4512df",
             .hash = "zbuild-0.4.0-XJFavytyAgDwPhr5wuSHnB8oMv8j5yIHbcBeijtcBqyI",
